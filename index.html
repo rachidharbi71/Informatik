@@ -337,20 +337,20 @@ footer{padding:22px 0 0;border-top:1px solid var(--line);font-size:.82rem;color:
 <section class="mission" id="auftrag3" aria-labelledby="title3">
   <div class="divider"><span>Auftrag 3 · Bedingungen</span><span>3 / 8</span></div>
   <h2 id="title3">Der Brückensensor</h2>
-  <p class="intro">Eine bewegliche Brücke soll nur öffnen, wenn kein mechanischer Vogel darauf sitzt. Ein Sensor erkennt die Vögel.</p>
-  <div class="rule-box"><strong>WENN</strong> der Sensor einen Vogel meldet,<br><strong>DANN</strong> bleibt die Brücke geschlossen.</div>
+  <p class="intro">Eine bewegliche Brücke hat einen Vogelsensor und eine Ampel. Beide Signale müssen beachtet werden.</p>
+  <div class="rule-box"><strong>WENN</strong> kein Vogel gemeldet wird <strong>UND</strong> die Lampe grün ist,<br><strong>DANN</strong> darf sich die Brücke öffnen.</div>
   <div class="question">
-    <div class="task-label"><span class="number">3.1</span>Der Sensor meldet einen Vogel. Was muss geschehen?</div>
+    <div class="task-label"><span class="number">3.1</span>Der Sensor meldet <strong>keinen</strong> Vogel, aber die Lampe ist <strong>rot</strong>. Was muss geschehen?</div>
     <div class="choices" role="radiogroup" aria-label="Aufgabe 3.1">
-      <label class="choice"><input type="radio" name="a31" value="a" data-save><span>Die Brücke bleibt geschlossen.</span></label>
-      <label class="choice"><input type="radio" name="a31" value="b" data-save><span>Die Brücke öffnet sich sofort.</span></label>
-      <label class="choice"><input type="radio" name="a31" value="c" data-save><span>Die Brücke fliegt von der Insel.</span></label>
+      <label class="choice"><input type="radio" name="a31" value="a" data-save><span>Die Brücke bleibt geschlossen, weil die Lampe nicht grün ist.</span></label>
+      <label class="choice"><input type="radio" name="a31" value="b" data-save><span>Die Brücke öffnet sich, weil kein Vogel da ist.</span></label>
+      <label class="choice"><input type="radio" name="a31" value="c" data-save><span>Die Brücke öffnet sich zuerst und prüft danach die Lampe.</span></label>
     </div>
     <button class="btn small" type="button" data-check-choice="a31" data-answer="a" data-feedback="fa31">Prüfen</button><div class="feedback" id="fa31" role="status"></div>
   </div>
   <div class="question inline-check">
-    <div><label class="task-label" for="q32"><span class="number">3.2</span>Ergänze die zweite Regel: „Wenn kein Vogel auf der Brücke sitzt, dann kann die Brücke <input id="q32" data-save data-track autocomplete="off" placeholder="Lösungswort" style="max-width:220px;display:inline-block;min-height:44px;padding:6px 10px">.“</label></div>
-    <div><button class="btn small" type="button" data-check-target="q32" data-answer="öffnen" data-feedback="f32">Prüfen</button><div class="feedback" id="f32" role="status"></div></div>
+    <div><label class="task-label" for="q32"><span class="number">3.2</span>Jetzt meldet der Sensor einen Vogel, und die Lampe ist grün. Ergänze: „Die Brücke muss <input id="q32" data-save data-track autocomplete="off" placeholder="Lösungswort" style="max-width:260px;display:inline-block;min-height:44px;padding:6px 10px">.“</label></div>
+    <div><button class="btn small" type="button" data-check-target="q32" data-answer="geschlossen bleiben" data-feedback="f32">Prüfen</button><div class="feedback" id="f32" role="status"></div></div>
   </div>
   <div class="question">
     <label class="task-label" for="q33"><span class="number">3.3</span>Schreibe eine Wenn-dann-Regel für Tikos fast leeren Akku.</label>
@@ -363,13 +363,13 @@ footer{padding:22px 0 0;border-top:1px solid var(--line);font-size:.82rem;color:
   <div class="divider"><span>Auftrag 4 · Wiederholungen</span><span>4 / 8</span></div>
   <h2 id="title4">Die Sortiermaschine</h2>
   <p class="intro">Eine Sortiermaschine führt viele gleiche Handlungen aus. Wiederholungen machen ihren Algorithmus kürzer und übersichtlicher.</p>
-  <div class="rule-box"><strong>WIEDERHOLE 6-MAL:</strong><br>Lege ein rundes Zahnrad in die linke Kiste.</div>
+  <div class="rule-box"><strong>Beispiel für den Aufbau:</strong><br><strong>WIEDERHOLE 3-MAL:</strong> Drücke die gelbe Taste.</div>
   <div class="question">
-    <div class="task-label"><span class="number">4.1</span>Welche Anweisung passt zur Sortiermaschine?</div>
+    <div class="task-label"><span class="number">4.1</span>Zwölf runde Zahnräder sollen in die linke Kiste. Die Maschine legt bei jedem Durchlauf <strong>zwei</strong> Zahnräder hinein. Welche Anweisung passt?</div>
     <div class="choices" role="radiogroup" aria-label="Aufgabe 4.1">
-      <label class="choice"><input type="radio" name="a41" value="a" data-save><span>Wiederhole 6-mal: Lege ein rundes Zahnrad in die linke Kiste.</span></label>
-      <label class="choice"><input type="radio" name="a41" value="b" data-save><span>Wiederhole 1-mal: Lege sechs Kisten auf das Zahnrad.</span></label>
-      <label class="choice"><input type="radio" name="a41" value="c" data-save><span>Wenn ein Vogel kommt, dann sortiere kein Zahnrad.</span></label>
+      <label class="choice"><input type="radio" name="a41" value="a" data-save><span>Wiederhole 6-mal: Lege zwei runde Zahnräder in die linke Kiste.</span></label>
+      <label class="choice"><input type="radio" name="a41" value="b" data-save><span>Wiederhole 2-mal: Lege sechs runde Zahnräder in die linke Kiste.</span></label>
+      <label class="choice"><input type="radio" name="a41" value="c" data-save><span>Wiederhole 12-mal: Lege zwei runde Zahnräder in die linke Kiste.</span></label>
     </div>
     <button class="btn small" type="button" data-check-choice="a41" data-answer="a" data-feedback="fa41">Prüfen</button><div class="feedback" id="fa41" role="status"></div>
   </div>
@@ -407,13 +407,13 @@ footer{padding:22px 0 0;border-top:1px solid var(--line);font-size:.82rem;color:
   <div class="divider"><span>Auftrag 6 · Teilprobleme</span><span>6 / 8</span></div>
   <h2 id="title6">Große Aufgaben werden kleiner</h2>
   <p class="intro">Eine große Aufgabe wirkt oft schwer. Man kann sie in kleinere Teilprobleme zerlegen. Danach löst man ein Teilproblem nach dem anderen.</p>
-  <div class="info"><strong>Beispiel: Picknick vorbereiten</strong><br>Teilproblem 1: Getränke einpacken.<br>Teilproblem 2: Brote vorbereiten.<br>Teilproblem 3: Decke und Becher einpacken.</div>
+  <div class="info"><strong>Beispiel: Werkstatt aufräumen</strong><br>Teilproblem 1: Werkzeuge sortieren.<br>Teilproblem 2: Altes Metall einsammeln.<br>Teilproblem 3: Boden reinigen.</div>
   <div class="question">
-    <div class="task-label"><span class="number">6.1</span>Welche Zerlegung ist sinnvoll?</div>
+    <div class="task-label"><span class="number">6.1</span>Tiko soll einen Drachenflug vorbereiten. Welche Zerlegung in Teilprobleme ist sinnvoll?</div>
     <div class="choices" role="radiogroup" aria-label="Aufgabe 6.1">
-      <label class="choice"><input type="radio" name="a61" value="a" data-save><span>Getränke einpacken · Brote vorbereiten · Decke einpacken</span></label>
-      <label class="choice"><input type="radio" name="a61" value="b" data-save><span>Einmal atmen · An die Insel denken · Mit Tiko sprechen</span></label>
-      <label class="choice"><input type="radio" name="a61" value="c" data-save><span>Alles gleichzeitig machen · Nichts sortieren · Sofort losfliegen</span></label>
+      <label class="choice"><input type="radio" name="a61" value="a" data-save><span>Drachen bauen · Wetter prüfen · Startplatz herrichten</span></label>
+      <label class="choice"><input type="radio" name="a61" value="b" data-save><span>Ein Zahnrad polieren · Tee kochen · Die Inseluhr anhalten</span></label>
+      <label class="choice"><input type="radio" name="a61" value="c" data-save><span>Alles gleichzeitig machen · Nichts prüfen · Sofort losfliegen</span></label>
     </div>
     <button class="btn small" type="button" data-check-choice="a61" data-answer="a" data-feedback="fa61">Prüfen</button><div class="feedback" id="fa61" role="status"></div>
   </div>
