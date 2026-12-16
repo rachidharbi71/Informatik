@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0e2a22">
 <link rel="icon" href="data:,">
-<title>HARBI · Die Code-Knacker | Klasse 6C</title>
+<title>HARBI · Algorithmen verstehen | Klasse 6C</title>
 <style>
 :root{
   --p-paper:oklch(93.6% .025 91);--p-paper-2:oklch(90.3% .023 89);--p-paper-3:oklch(85.4% .02 88);
@@ -58,6 +58,7 @@ input[readonly]{background:var(--surface-soft)}
 #studentName.is-empty{border-color:oklch(58% .15 25);animation:nameEmptyPulse 2.2s ease-in-out infinite}
 #studentName.is-filled{border:2px solid oklch(50% .14 145);box-shadow:0 0 0 2px color-mix(in oklch,oklch(50% .14 145) 18%,transparent);animation:none}
 @keyframes nameEmptyPulse{0%,100%{border-color:color-mix(in oklch,oklch(58% .15 25) 45%,var(--text));box-shadow:0 0 0 0 transparent}50%{border-color:oklch(58% .15 25);box-shadow:0 0 0 3px color-mix(in oklch,oklch(58% .15 25) 12%,transparent)}}
+@keyframes navActivePulse{0%,100%{border-color:var(--text);box-shadow:0 0 0 0 color-mix(in oklch,var(--focus) 0%,transparent)}50%{border-color:var(--focus);box-shadow:0 0 0 3px color-mix(in oklch,var(--focus) 35%,transparent)}}
 .btn{min-height:48px;border:1.5px solid var(--text);border-radius:999px;padding:10px 18px;background:var(--accent);font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .18s ease-out,box-shadow .18s ease-out}
 .btn:hover{transform:translateY(-2px);box-shadow:0 4px 0 var(--text)}
 .btn:active{transform:translateY(0);box-shadow:none}
@@ -111,40 +112,6 @@ footer{padding:22px 0 0;border-top:1px solid var(--line);font-size:.82rem;color:
 .progress-track{height:10px;background:var(--surface-strong);border-radius:999px;overflow:hidden}
 .progress-bar{height:100%;width:0;background:var(--accent);transition:width .2s ease-out}
 .nav-status{margin-top:18px;font-size:.8rem;color:var(--muted)}
-.story{padding:18px 0 40px;scroll-margin-top:20px}
-.story-stage{margin-top:20px;border:1.5px solid var(--text);border-radius:24px;overflow:hidden;background:var(--text);color:var(--surface)}
-.game-head{display:grid;background:color-mix(in oklch,var(--text) 90%,var(--surface))}
-.game-paper{margin:22px;padding:22px 18px;background:var(--surface);color:var(--text);text-align:center;transform:rotate(-1deg);border-radius:8px;box-shadow:8px 8px 0 color-mix(in oklch,var(--accent) 45%,transparent)}
-.game-code-label{display:block;font-size:.72rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;margin-bottom:8px}
-.game-code{display:flex;justify-content:center;gap:clamp(14px,4vw,34px);font-family:monospace;font-size:clamp(2rem,6vw,3.4rem);font-weight:700;line-height:1.1}
-.stopwatch-wrap{padding:18px 22px}
-.stopwatch{width:100%;height:100%;min-height:112px;border:2px solid var(--accent);border-radius:18px;background:transparent;color:var(--surface);display:grid;place-content:center;gap:3px;text-align:center;padding:14px}
-.stopwatch:hover{background:color-mix(in oklch,var(--accent) 10%,transparent)}
-.stopwatch-time{font-family:monospace;font-size:2.25rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1}
-.stopwatch-action{color:var(--accent);font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
-.game-rules{padding:4px 22px 18px;font-size:.92rem}
-.game-rules h3{font-family:var(--font-display);font-size:1.45rem;font-weight:400;color:var(--surface);margin-bottom:10px}
-.game-rules ol{padding-left:24px;display:grid;gap:5px}
-.game-rules strong{color:var(--accent)}
-.game-solution{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:14px;padding:8px 22px 16px}
-.game-solution-label{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
-.solution-slots{display:flex;gap:8px}
-.solution-slot{width:48px;height:52px;border:2px dashed var(--surface);border-radius:10px;display:grid;place-items:center;font-family:monospace;font-size:1.6rem;font-weight:700;color:var(--accent)}
-.solution-slot.filled{border-style:solid;border-color:var(--accent);background:color-mix(in oklch,var(--accent) 12%,transparent)}
-.game-alphabet{padding:0 18px 12px}
-.alphabet-instruction{font-size:.86rem;margin-bottom:6px}
-.game-alphabet-row{display:grid;grid-template-columns:repeat(26,minmax(0,1fr));gap:4px;padding:12px 4px 18px}
-.alphabet-letter{position:relative;width:100%;min-width:0;height:52px;padding:0;border:2px solid var(--surface);border-radius:8px;background:var(--surface);color:var(--text);font-size:clamp(.58rem,1.6vw,.95rem);font-weight:700;line-height:1;transition:border-color .18s ease,background .18s ease}
-.alphabet-letter.is-correct{z-index:2;border-color:oklch(55% .16 145);box-shadow:0 0 0 2px oklch(55% .16 145);background:var(--success);opacity:1;animation:letterWobble .45s ease-in-out}
-.alphabet-letter.is-wrong{border-color:oklch(55% .19 25);background:color-mix(in oklch,var(--surface) 86%,oklch(55% .19 25))}
-.alphabet-letter.is-wrong::after{content:"×";position:absolute;right:-5px;top:-11px;width:20px;height:20px;border:2px solid var(--surface);border-radius:50%;background:oklch(55% .19 25);color:var(--surface);font-size:1rem;line-height:16px;font-weight:700}
-.game-feedback{display:flex;align-items:center;justify-content:flex-end;gap:12px;min-height:60px;padding:0 22px 18px;font-size:.88rem}
-.alphabet-reset{flex:none;min-height:44px;border:0;background:transparent;color:var(--surface);text-decoration:underline;text-underline-offset:4px;padding:8px}
-.story-stage .btn{color:var(--text)}
-.story-start{display:flex;justify-content:center;margin-top:16px}
-@keyframes letterWobble{0%,100%{transform:rotate(0) translateY(0)}25%{transform:rotate(-4deg) translateY(-2px)}50%{transform:rotate(4deg) translateY(0)}75%{transform:rotate(-2deg) translateY(-1px)}}
-@media(min-width:650px){.game-head{grid-template-columns:1.35fr .8fr;align-items:stretch}.stopwatch-wrap{padding:22px 22px 22px 0}}
-@media(max-width:560px){.game-alphabet{padding-inline:10px}.game-alphabet-row{gap:1px;padding-inline:2px}.alphabet-letter{height:46px;border-width:1.5px;border-radius:5px;font-size:.6rem}.alphabet-letter.is-wrong::after{right:-3px;top:-8px;width:16px;height:16px;border-width:1px;font-size:.82rem;line-height:14px}.game-feedback{align-items:flex-end;flex-direction:column;gap:0}.solution-slot{width:42px;height:46px}}
 @media(min-width:560px){.identity{grid-template-columns:1.5fr .6fr}.identity .class-fixed{grid-column:auto}.code-grid{grid-template-columns:repeat(8,1fr)}}
 @media(min-width:1000px){
   .mobile-top{display:none}.app-shell{display:grid;grid-template-columns:240px minmax(0,1fr);max-width:1440px;margin:auto}
@@ -152,32 +119,53 @@ footer{padding:22px 0 0;border-top:1px solid var(--line);font-size:.82rem;color:
   .sidebar .brandline{display:block;padding-bottom:20px}.sidebar .class-tag{display:inline-block;margin-top:12px}
   .side-nav{display:grid;gap:10px;margin-top:20px}.side-nav a{display:block;padding:13px 14px;border-radius:14px;background:var(--surface-soft);text-decoration:none;line-height:1.35;border:1px solid transparent}
   .side-nav a span{display:block;font-size:.72rem;font-weight:700;color:var(--muted);margin-bottom:3px}
-  .side-nav a.active{background:var(--accent);border-color:var(--text)}
+  .side-nav a.active{background:var(--accent);border-color:var(--text);animation:navActivePulse 2.4s ease-in-out infinite}
   .side-nav a.active span{color:var(--text)}
   .side-actions{display:grid;gap:10px;margin-top:18px}.side-actions .btn{width:100%;font-size:.82rem}
-  .content{padding:42px 44px 80px;max-width:940px}.story,.mission{padding-top:28px}
+  .content{padding:42px 44px 80px;max-width:940px}.mission{padding-top:28px}
 }
 @media(max-width:380px){.content{padding-left:12px;padding-right:12px}.code-grid{gap:6px}.term{grid-template-columns:1fr;gap:2px}}
+.reading-text{margin-top:20px;padding:24px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.reading-text p{max-width:68ch;margin-bottom:18px}
+.reading-text p:first-of-type::first-letter{float:left;font-family:var(--font-display);font-size:4.2rem;line-height:.8;padding:8px 10px 0 0;color:var(--text)}
+.reading-text .story-saying{font-family:var(--font-display);font-size:1.15rem;padding-left:20px;border-left:4px solid var(--accent)}
+.order-list{list-style:none;display:grid;gap:4px;margin:16px 0}
+.order-item{display:grid;grid-template-columns:78px 1fr;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.order-item input{text-align:center;font-weight:700}
+.order-item .feedback{grid-column:1/-1}
+.order-item>div:last-child{grid-column:1/-1}
+.robot-map{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-width:520px;margin:18px auto}
+.robot-cell{aspect-ratio:1.25;display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;background:var(--surface-soft);text-align:center;font-size:.78rem;font-weight:700}
+.robot-cell.start{background:var(--accent)}
+.robot-cell.goal{background:var(--success)}
+.map-key{text-align:center;font-size:.86rem;color:var(--muted);margin-bottom:14px}
+.rule-box{margin:18px 0;padding:18px;border:1.5px solid var(--text);border-radius:16px;background:var(--surface-soft);font-family:monospace;font-size:1.05rem}
+.word-count-note{font-size:.82rem;color:var(--muted);margin-top:18px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 @media print{
-  @page{margin:16mm}html{font-size:14pt}body{background:white}.sidebar,.mobile-top,.btn,.helper,.skip,.progress-wrap,.nav-status,.story{display:none!important}
-  .app-shell{display:block}.content{max-width:none;padding:0}.hero{padding-top:0}h1{font-size:30pt}.mission{break-before:page;padding-top:0}.mission#auftrag1{break-before:auto}
+  @page{margin:16mm}html{font-size:14pt}body{background:white}.sidebar,.mobile-top,.btn,.helper,.skip,.progress-wrap,.nav-status{display:none!important}
+  .app-shell{display:block}.content{max-width:none;padding:0}.hero{padding-top:0}h1{font-size:30pt}.mission{break-before:page;padding-top:0}.mission:first-of-type{break-before:auto}
   .divider{background:white;color:var(--text);border:1px solid var(--text)}textarea{min-height:80px;overflow:visible}.feedback{display:none!important}.question{break-inside:avoid}.info{break-inside:avoid}
 }
+<!-- Unterrichtseinheit 3: Arbeitsauftrag für etwa 210 Minuten -->
 </style>
-<!-- Unterrichtseinheit 2: Arbeitsauftrag für etwa 90 Minuten -->
 </head>
 <body>
 <a class="skip" href="#main">Zu den Aufgaben springen</a>
 <div class="app-shell">
 <aside class="sidebar" aria-label="Seitennavigation">
-  <div class="brandline"><div class="brand">HARBI<br>Code-Knacker</div><span class="class-tag">Klasse 6C</span></div>
+  <div class="brandline"><div class="brand">HARBI<br>Algorithmen</div><span class="class-tag">Klasse 6C</span></div>
   <nav class="side-nav" aria-label="Aufträge">
-    <a href="#geschichte" class="active"><span>Einleitung</span>Das Code-Spiel</a>
-    <a href="#auftrag1"><span>Auftrag 1</span>Caesar wiederholen</a>
-    <a href="#auftrag2"><span>Auftrag 2</span>Schlüssel finden</a>
-    <a href="#auftrag3"><span>Auftrag 3</span>Wechsel-Code</a>
-    <a href="#auftrag4"><span>Auftrag 4</span>Partner-Code</a>
+    <a href="#geschichte" class="active"><span>Lesetext</span>Die Uhrwerk-Insel</a>
+    <a href="#fragen"><span>Lesecheck</span>7 Verständnisfragen</a>
+    <a href="#auftrag1"><span>Auftrag 1</span>Schrittfolgen</a>
+    <a href="#auftrag2"><span>Auftrag 2</span>Roboter steuern</a>
+    <a href="#auftrag3"><span>Auftrag 3</span>Wenn-dann-Regeln</a>
+    <a href="#auftrag4"><span>Auftrag 4</span>Wiederholungen</a>
+    <a href="#auftrag5"><span>Auftrag 5</span>Fehlersuche</a>
+    <a href="#auftrag6"><span>Auftrag 6</span>Teilprobleme</a>
+    <a href="#auftrag7"><span>Auftrag 7</span>Vergleichen und optimieren</a>
+    <a href="#auftrag8"><span>Auftrag 8</span>Partner-Projekt</a>
   </nav>
   <div class="progress-wrap"><div class="progress-label"><span>Antwortfelder</span><span data-progress-text>0 %</span></div><div class="progress-track"><div class="progress-bar" data-progress-bar></div></div></div>
   <div class="side-actions"><button class="btn small" type="button" data-print>Drucken / PDF</button><button class="btn small secondary" type="button" data-reset>Antworten löschen</button></div>
@@ -185,159 +173,309 @@ footer{padding:22px 0 0;border-top:1px solid var(--line);font-size:.82rem;color:
 </aside>
 <div>
 <header class="mobile-top">
-  <div class="brandline"><div class="brand">HARBI Code-Knacker</div><span class="class-tag">Klasse 6C</span></div>
+  <div class="brandline"><div class="brand">HARBI Algorithmen</div><span class="class-tag">Klasse 6C</span></div>
   <details class="mobile-menu"><summary>Aufträge und Speichern</summary><nav class="mobile-links" aria-label="Aufträge mobil">
-    <a href="#geschichte">Einleitung: Das Code-Spiel</a><a href="#auftrag1">Auftrag 1: Caesar wiederholen</a><a href="#auftrag2">Auftrag 2: Schlüssel finden</a><a href="#auftrag3">Auftrag 3: Wechsel-Code</a><a href="#auftrag4">Auftrag 4: Partner-Code</a>
+    <a href="#geschichte">Lesetext: Die Uhrwerk-Insel</a><a href="#fragen">Lesecheck: 7 Fragen</a><a href="#auftrag1">Auftrag 1: Schrittfolgen</a><a href="#auftrag2">Auftrag 2: Roboter steuern</a><a href="#auftrag3">Auftrag 3: Wenn-dann-Regeln</a><a href="#auftrag4">Auftrag 4: Wiederholungen</a><a href="#auftrag5">Auftrag 5: Fehlersuche</a><a href="#auftrag6">Auftrag 6: Teilprobleme</a><a href="#auftrag7">Auftrag 7: Vergleichen und optimieren</a><a href="#auftrag8">Auftrag 8: Partner-Projekt</a>
   </nav><div class="progress-wrap"><div class="progress-label"><span>Antwortfelder</span><span data-progress-text>0 %</span></div><div class="progress-track"><div class="progress-bar" data-progress-bar></div></div></div><div class="actions"><button class="btn small" type="button" data-print>Drucken / PDF</button><button class="btn small secondary" type="button" data-reset>Antworten löschen</button></div><p class="save-note" data-save-status role="status">Antworten werden auf diesem Gerät gespeichert.</p></details>
 </header>
 <main class="content" id="main">
 <header class="hero" id="top">
   <div class="kicker">HARBI · Informatik · Klasse 6C</div>
-  <h1>Die Code-Knacker</h1>
-  <p class="lead">Du kennst schon den Caesar-Code. Jetzt bekommst du einen neuen Auftrag: Finde die fehlende Verschiebezahl. Danach machst du den Code besser.</p>
+  <h1>Algorithmen verstehen</h1>
+  <p class="lead">Lies zuerst die Geschichte von Mila und der Uhrwerk-Insel. Danach beantwortest du sieben Fragen. In den Aufträgen lernst du, wie klare Schrittfolgen Maschinen steuern.</p>
   <div class="identity">
     <div><label for="studentName">Dein Name</label><input id="studentName" data-save autocomplete="name" placeholder="Name eingeben"></div>
     <div class="class-fixed"><label for="className">Klasse</label><input id="className" value="6C" readonly aria-readonly="true"></div>
   </div>
   <div class="howto" aria-label="Arbeitshinweise">
-    <p>Schreibe deine Antworten in die Felder.</p>
-    <p>Drücke auf <strong>Prüfen</strong>. Dann siehst du, ob deine Antwort richtig ist.</p>
-    <p>Du darfst die Hilfe-Kästen benutzen. Am Ende kannst du deine Arbeit über <strong>Drucken / PDF</strong> sichern.</p>
+    <p>Lies den Text in Ruhe. Du darfst beim Beantworten der Fragen wieder nachschauen.</p>
+    <p>Schreibe deine Antworten in die Felder und drücke auf <strong>Prüfen</strong>.</p>
+    <p>Deine Antworten bleiben auf diesem Gerät gespeichert. Am Ende kannst du deine Arbeit als PDF sichern.</p>
   </div>
 </header>
 
 <section class="story" id="geschichte" aria-labelledby="storyTitle">
-  <div class="divider"><span>Einleitung · Das Code-Spiel</span><span>Start</span></div>
-  <h2 id="storyTitle">Der geheime Zettel</h2>
-  <p class="intro">Ein geheimer Zettel wurde im Computerraum gefunden. Knacke das Wort. Es verrät dir, wo der erste Hinweis versteckt ist.</p>
-  <div class="story-stage" data-code-game>
-    <div class="game-head">
-      <div class="game-paper" aria-label="Der Geheimcode lautet DCWO">
-        <span class="game-code-label">Geheimcode · 4 Buchstaben</span>
-        <div class="game-code" aria-hidden="true"><span>D</span><span>C</span><span>W</span><span>O</span></div>
-      </div>
-      <div class="stopwatch-wrap">
-        <button class="stopwatch" type="button" data-stopwatch aria-pressed="false" aria-label="Stoppuhr starten">
-          <span class="stopwatch-time" data-stopwatch-time>00:00</span>
-          <span class="stopwatch-action" data-stopwatch-action>Start · klicken</span>
-        </button>
-      </div>
-    </div>
-    <div class="game-rules">
-      <h3>So entschlüsselst du den Code</h3>
-      <ol>
-        <li>Die <strong>Verschiebezahl ist 2</strong>.</li>
-        <li>Gehe bei jedem Geheimbuchstaben <strong>2 Schritte nach links</strong>. Beispiel: C → B → A.</li>
-        <li>Klicke die vier Klartext-Buchstaben <strong>der Reihe nach</strong> im Alphabet an. Beginne mit D.</li>
-      </ol>
-    </div>
-    <div class="game-solution">
-      <span class="game-solution-label">Entschlüsseltes Wort</span>
-      <div class="solution-slots" aria-label="Deine vier Lösungsbuchstaben">
-        <span class="solution-slot" data-solution-slot>_</span><span class="solution-slot" data-solution-slot>_</span><span class="solution-slot" data-solution-slot>_</span><span class="solution-slot" data-solution-slot>_</span>
-      </div>
-    </div>
-    <div class="game-alphabet">
-      <div class="game-alphabet-row" data-game-alphabet role="group" aria-label="Vollständiges Alphabet von A bis Z"></div>
-    </div>
-    <div class="game-feedback"><button class="alphabet-reset" type="button" data-game-reset>Spiel zurücksetzen</button></div>
+  <div class="divider"><span>Lesetext · Phantasiegeschichte</span><span>Start</span></div>
+  <h2 id="storyTitle">Mila und die Uhrwerk-Insel</h2>
+  <p class="intro">Lies die Geschichte aufmerksam. Achte besonders darauf, wie Mila den Maschinen ihre Anweisungen gibt.</p>
+  <article class="reading-text">
+    <p>Mila fliegt mit einem roten Koffer über das Meer. Der Koffer hat zwei Flügel und einen kleinen Propeller. Mila hat ihn selbst gebaut. Zwischen den Wolken sieht sie eine Insel. Dort wachsen keine Blumen. Die Wege sind aus Kupfer. Die Bäume sind aus Silber. Auf den Dächern drehen sich Zahnräder. Mila landet auf einem Platz.</p>
+    <p>Überall tickt und summt es. Vögel aus Metall hüpfen durch die Bäume. Eine Brücke bewegt ihre Geländer wie Arme. Am Brunnen steht ein kleiner Roboter. Er hat einen kupfernen Kopf. Auf seinem Rücken dreht sich ein großer Schlüssel. „Ich bin Tiko“, sagt er. „Willkommen auf der Uhrwerk-Insel. Sag mir genau, was ich tun soll.“</p>
+    <p>Mila zeigt auf ein Haus. „Bring mich bitte dorthin.“ Tiko läuft geradeaus los. Vor ihm steht ein großer Busch. Tiko läuft direkt hinein. Seine Arme bleiben in den Zweigen hängen. „Stopp!“, ruft Mila. „Du musst um den Busch herumgehen.“ Tiko antwortet: „Das hast du nicht gesagt.“</p>
+    <p>Mila versucht es noch einmal. Diesmal sagt sie jeden Schritt: „Gehe bis zum Busch. Biege rechts ab. Gehe an den blauen Steinen vorbei. Biege links ab. Dann steht das Haus vor dir.“ Jetzt findet Tiko den Weg. Mila lernt: Eine Anweisung muss genau sein.</p>
+    <p>In der Werkstatt bekommt Mila Durst. „Tiko, kannst du Tee machen?“ Tiko nimmt eine Tasse. Er legt einen Teebeutel hinein. Dann füllt er kaltes Wasser in die Tasse. Mila probiert den Tee. „Der ist ja kalt!“, sagt sie. Tiko antwortet: „Du hast nicht gesagt, dass das Wasser heiß sein muss.“</p>
+    <p>Mila nimmt ein Blatt Papier. Sie schreibt alle Schritte auf: „Stelle eine Tasse auf den Tisch. Lege einen Teebeutel hinein. Erhitze das Wasser. Gieße das heiße Wasser in die Tasse. Warte drei Minuten. Nimm den Teebeutel heraus.“ Tiko macht einen Schritt nach dem anderen. Jetzt schmeckt der Tee gut.</p>
+    <p class="story-saying">„Die Schritte müssen in der richtigen Reihenfolge stehen“, sagt Mila. Tiko nickt. „Wenn ich das Wasser vor der Tasse nehme, landet es auf dem Boden.“</p>
+    <p>Plötzlich wird es dunkel. Die Vögel aus Metall werden leise. Tiko zeigt auf den großen Uhrturm. „Die Inseluhr ist stehen geblieben. Ohne die Uhr funktionieren unsere Brücken nicht. Die Mondperle aus dem Turm fehlt.“ Mila will helfen. Am Turm findet sie drei Türen.</p>
+    <p>An der ersten Tür stehen vier Hebel. Auf einem Schild steht: „Ziehe die Hebel in der richtigen Reihenfolge.“ Mila probiert zuerst den letzten Schritt. Ein lauter Alarm ertönt. Sie beginnt noch einmal. Die Wörter „zuerst“, „danach“ und „zum Schluss“ helfen ihr. Sie zieht einen Hebel nach dem anderen. Die Tür öffnet sich.</p>
+    <p>Hinter der zweiten Tür ist ein langer Flur. Über dem Ausgang hängt eine Lampe. Auf dem Schild steht: „Wenn die Lampe grün leuchtet, dann gehe durch den Flur. Wenn die Lampe rot leuchtet, dann bleibe stehen.“ Mila wartet bei Rot. Bei Grün geht sie weiter. Tiko folgt ihr. Mila lernt: Eine Wenn-dann-Regel sagt, was in welchem Fall geschieht.</p>
+    <p>Die letzte Tür ist aus Holz. Daneben hängt ein kleiner Hammer. „Klopfe viermal“, steht auf der Tür. Mila klopft. Dann klopft sie noch einmal. Insgesamt klopft sie viermal. Die Tür öffnet sich. Mila überlegt: „Ich kann das kürzer schreiben: Wiederhole viermal: Klopfe.“ Tiko nickt. „Das ist kurz und trotzdem genau.“</p>
+    <p>Hinter der Tür liegt die Mondperle. Mila trägt sie nach oben. Sie setzt die Perle in die Uhr. Zuerst passiert nichts. Mila prüft ihre Schritte. Dann sieht sie einen kleinen Schalter. Sie sagt: „Perle einsetzen. Schalter umlegen. Uhr starten.“ Jetzt funktioniert die Uhr wieder. Die Brücken bewegen sich. Die Vögel fliegen. Überall gehen goldene Lichter an.</p>
+    <p>Mila freut sich. „Tiko, dreh dich!“, ruft sie. Tiko dreht sich. Er dreht sich immer weiter. „Stopp!“, lacht Mila. „Ich muss auch sagen, wann du aufhören sollst.“ Sie gibt eine neue Anweisung: „Drehe dich einmal nach rechts. Dann bleib stehen.“ Jetzt macht Tiko genau eine Drehung.</p>
+    <p>Am Abend sitzen Mila und Tiko vor der Werkstatt. Sie trinken warmen Tee. Mila sagt: „Eine genaue Schrittfolge für eine Aufgabe nennt man Algorithmus. Ein Algorithmus kann einzelne Schritte, Wenn-dann-Regeln und Wiederholungen enthalten. Man muss ihn testen. Wenn etwas nicht klappt, verbessert man ihn.“ Tiko legt das Blatt mit den Tee-Schritten in eine Schublade. „Das ist mein erster guter Algorithmus“, sagt er. Mila lächelt. „Den kalten Tee vergessen wir lieber.“</p>
+  </article>
+</section>
+
+<section class="mission" id="fragen" aria-labelledby="questionsTitle">
+  <div class="divider"><span>Verständnis · 7 Fragen</span><span>Lesecheck</span></div>
+  <h2 id="questionsTitle">Was steht in der Geschichte?</h2>
+  <p class="intro">Beantworte die sieben Fragen. Du darfst im Lesetext nachschauen.</p>
+
+  <div class="question inline-check">
+    <div><label class="task-label" for="qv1"><span class="number">1</span><strong>Lückentext:</strong> Mila reist mit einem fliegenden <input id="qv1" data-save data-track autocomplete="off" placeholder="Lösungswort" style="max-width:240px;display:inline-block;min-height:44px;padding:6px 10px"> durch die Luft.</label></div>
+    <div><button class="btn small" type="button" data-check-target="qv1" data-answer="Koffer" data-feedback="fv1">Prüfen</button><div class="feedback" id="fv1" role="status"></div></div>
   </div>
-  <div class="story-start"><a class="btn" href="#auftrag1">Weiter zu Auftrag 1</a></div>
+
+  <div class="question">
+    <div class="task-label"><span class="number">2</span><strong>Multiple Choice:</strong> Wer ist Tiko?</div>
+    <div class="choices" role="radiogroup" aria-label="Frage 2">
+      <label class="choice"><input type="radio" name="v2" value="a" data-save><span>Ein mechanischer Vogel.</span></label>
+      <label class="choice"><input type="radio" name="v2" value="b" data-save><span>Ein kleiner Roboter.</span></label>
+      <label class="choice"><input type="radio" name="v2" value="c" data-save><span>Ein fliegender Koffer.</span></label>
+    </div>
+    <button class="btn small" type="button" data-check-choice="v2" data-answer="b" data-feedback="fv2">Prüfen</button><div class="feedback" id="fv2" role="status"></div>
+  </div>
+
+  <div class="question">
+    <div class="task-label"><span class="number">3</span><strong>Ja oder Nein:</strong> Tiko versteht ungenaue Anweisungen immer ohne Probleme.</div>
+    <div class="choices" role="radiogroup" aria-label="Frage 3">
+      <label class="choice"><input type="radio" name="v3" value="ja" data-save><span>Ja</span></label>
+      <label class="choice"><input type="radio" name="v3" value="nein" data-save><span>Nein</span></label>
+    </div>
+    <button class="btn small" type="button" data-check-choice="v3" data-answer="nein" data-feedback="fv3">Prüfen</button><div class="feedback" id="fv3" role="status"></div>
+  </div>
+
+  <div class="question inline-check">
+    <div><label class="task-label" for="qv4"><span class="number">4</span><strong>Lückentext:</strong> Die Schritte müssen in der richtigen <input id="qv4" data-save data-track autocomplete="off" placeholder="Lösungswort" style="max-width:240px;display:inline-block;min-height:44px;padding:6px 10px"> stehen.</label></div>
+    <div><button class="btn small" type="button" data-check-target="qv4" data-answer="Reihenfolge" data-feedback="fv4">Prüfen</button><div class="feedback" id="fv4" role="status"></div></div>
+  </div>
+
+  <div class="question">
+    <div class="task-label"><span class="number">5</span><strong>Multiple Choice:</strong> Wann darf Mila den Flur bei der zweiten Tür durchqueren?</div>
+    <div class="choices" role="radiogroup" aria-label="Frage 5">
+      <label class="choice"><input type="radio" name="v5" value="a" data-save><span>Immer, auch wenn die Lampe rot ist.</span></label>
+      <label class="choice"><input type="radio" name="v5" value="b" data-save><span>Nur wenn die Lampe grün leuchtet.</span></label>
+      <label class="choice"><input type="radio" name="v5" value="c" data-save><span>Erst nachdem sie viermal geklopft hat.</span></label>
+    </div>
+    <button class="btn small" type="button" data-check-choice="v5" data-answer="b" data-feedback="fv5">Prüfen</button><div class="feedback" id="fv5" role="status"></div>
+  </div>
+
+  <div class="question">
+    <div class="task-label"><span class="number">6</span><strong>Ja oder Nein:</strong> Eine Wiederholung hilft Mila, das vierfache Klopfen kurz zu beschreiben.</div>
+    <div class="choices" role="radiogroup" aria-label="Frage 6">
+      <label class="choice"><input type="radio" name="v6" value="ja" data-save><span>Ja</span></label>
+      <label class="choice"><input type="radio" name="v6" value="nein" data-save><span>Nein</span></label>
+    </div>
+    <button class="btn small" type="button" data-check-choice="v6" data-answer="ja" data-feedback="fv6">Prüfen</button><div class="feedback" id="fv6" role="status"></div>
+  </div>
+
+  <div class="question">
+    <div class="task-label"><span class="number">7</span><strong>Multiple Choice:</strong> Was ist ein Algorithmus?</div>
+    <div class="choices" role="radiogroup" aria-label="Frage 7">
+      <label class="choice"><input type="radio" name="v7" value="a" data-save><span>Eine beliebige Geschichte über Maschinen.</span></label>
+      <label class="choice"><input type="radio" name="v7" value="b" data-save><span>Eine genaue Schrittfolge, mit der man eine Aufgabe lösen kann.</span></label>
+      <label class="choice"><input type="radio" name="v7" value="c" data-save><span>Ein Werkzeug aus Kupfer und Silber.</span></label>
+    </div>
+    <button class="btn small" type="button" data-check-choice="v7" data-answer="b" data-feedback="fv7">Prüfen</button><div class="feedback" id="fv7" role="status"></div>
+  </div>
 </section>
 
 <section class="mission" id="auftrag1" aria-labelledby="title1">
-  <div class="divider"><span>Auftrag 1 · Caesar wiederholen</span><span>1 / 4</span></div>
-  <h2 id="title1">Weißt du es noch?</h2>
-  <p class="intro">Beim Caesar-Code ersetzt du jeden Buchstaben. Der Schlüssel sagt dir, wie viele Schritte du gehst.</p>
-  <div class="info"><strong>Jetzt mit Schlüssel 2:</strong><br><strong>Verschlüsseln:</strong> Gehe 2 Schritte nach rechts.<br><strong>Entschlüsseln:</strong> Gehe 2 Schritte nach links.<br><strong>Beispiel:</strong> A → C und Z → B.</div>
-  <p class="hint" style="margin-left:0"><strong>Die Tabelle hilft dir:</strong> Oben steht der normale Buchstabe. Unten steht sein Geheimcode.</p>
-  <div class="alphabet" aria-label="Alphabet mit Caesar-Schlüssel 2" id="alphabetKey2"></div>
-  <div class="question inline-check">
-    <div><label class="task-label" for="q11"><span class="number">1.1</span>Schreibe <strong>KATZE</strong> als Geheimcode. Gehe bei jedem Buchstaben 2 Schritte nach rechts.</label><input id="q11" data-save data-track autocapitalize="characters" autocomplete="off" placeholder="Dein Geheimcode"></div>
-    <div><button class="btn small" type="button" data-check-target="q11" data-answer="MCVBG" data-feedback="f11">Prüfen</button><div class="feedback" id="f11" role="status"></div></div>
+  <div class="divider"><span>Auftrag 1 · Schrittfolgen</span><span>1 / 8</span></div>
+  <h2 id="title1">Jeder Schritt an seinem Platz</h2>
+  <p class="intro">Ein Algorithmus muss genau und vollständig sein. Außerdem dürfen die Schritte nicht durcheinander geraten.</p>
+  <div class="info"><strong>Merke:</strong> Ein Algorithmus ist eine genaue Schrittfolge. Er hat einen Anfang und ein Ende. Jede Anweisung muss eindeutig verstanden werden.</div>
+  <h3>1.1 Papierflieger-Algorithmus</h3>
+  <p class="hint" style="margin-left:0">Tiko soll einen Papierflieger bauen. Die Schritte sind durcheinander. Schreibe in jedes Feld die richtige Nummer von 1 bis 4.</p>
+  <div class="order-list">
+    <div class="order-item"><input id="o1" data-save data-track inputmode="numeric" aria-label="Nummer für Mitte falten"><label for="o1">Falte das Papier einmal in der Mitte.</label><div><button class="btn small" type="button" data-check-target="o1" data-answer="2" data-feedback="fo1">Prüfen</button><div class="feedback" id="fo1" role="status"></div></div></div>
+    <div class="order-item"><input id="o2" data-save data-track inputmode="numeric" aria-label="Nummer für Papier bereitlegen"><label for="o2">Lege ein Blatt Papier vor dich.</label><div><button class="btn small" type="button" data-check-target="o2" data-answer="1" data-feedback="fo2">Prüfen</button><div class="feedback" id="fo2" role="status"></div></div></div>
+    <div class="order-item"><input id="o3" data-save data-track inputmode="numeric" aria-label="Nummer für Flügel falten"><label for="o3">Falte die beiden Flügel nach unten.</label><div><button class="btn small" type="button" data-check-target="o3" data-answer="4" data-feedback="fo3">Prüfen</button><div class="feedback" id="fo3" role="status"></div></div></div>
+    <div class="order-item"><input id="o4" data-save data-track inputmode="numeric" aria-label="Nummer für Ecken falten"><label for="o4">Falte die beiden vorderen Ecken zur Mitte.</label><div><button class="btn small" type="button" data-check-target="o4" data-answer="3" data-feedback="fo4">Prüfen</button><div class="feedback" id="fo4" role="status"></div></div></div>
   </div>
-  <div class="question inline-check">
-    <div><label class="task-label" for="q12"><span class="number">1.2</span>Lies <strong>YKT</strong>. Gehe bei jedem Buchstaben 2 Schritte nach links. Was steht da?</label><input id="q12" data-save data-track autocapitalize="characters" autocomplete="off" placeholder="Entschlüsseltes Wort"></div>
-    <div><button class="btn small" type="button" data-check-target="q12" data-answer="WIR" data-feedback="f12">Prüfen</button><div class="feedback" id="f12" role="status"></div></div>
+  <div class="question">
+    <div class="task-label"><span class="number">1.2</span>Warum ist „Bau einfach einen Papierflieger“ kein guter Algorithmus?</div>
+    <div class="choices" role="radiogroup" aria-label="Aufgabe 1.2">
+      <label class="choice"><input type="radio" name="a12" value="a" data-save><span>Weil Papierflieger nicht zu einer Werkstatt gehören.</span></label>
+      <label class="choice"><input type="radio" name="a12" value="b" data-save><span>Weil genaue Einzelschritte und ihre Reihenfolge fehlen.</span></label>
+      <label class="choice"><input type="radio" name="a12" value="c" data-save><span>Weil jeder Algorithmus mit Zahlen geschrieben werden muss.</span></label>
+    </div>
+    <button class="btn small" type="button" data-check-choice="a12" data-answer="b" data-feedback="fa12">Prüfen</button><div class="feedback" id="fa12" role="status"></div>
   </div>
 </section>
 
 <section class="mission" id="auftrag2" aria-labelledby="title2">
-  <div class="divider"><span>Auftrag 2 · Schlüssel finden</span><span>2 / 4</span></div>
-  <h2 id="title2">Probiere der Reihe nach</h2>
-  <p class="intro">Du hast den Geheimcode <strong>XHMFYE</strong> gefunden. Jeder Buchstabe wurde nach rechts verschoben. Die <strong>Verschiebezahl</strong> ist 1, 2, 3, 4 oder 5.</p>
-  <div class="info"><strong>So knackst du den Code:</strong><br>1. Probiere Verschiebezahl 1: Gehe bei jedem Buchstaben 1 Schritt nach links.<br>2. Dann probierst du 2, 3, 4 und 5 Schritte nach links.<br>3. Suche das deutsche Wort.<br><strong>Wichtig:</strong> Der Geheimcode bleibt XHMFYE. Nur die Verschiebezahl änderst du.</div>
+  <div class="divider"><span>Auftrag 2 · Roboter steuern</span><span>2 / 8</span></div>
+  <h2 id="title2">Tiko sucht den Stern</h2>
+  <p class="intro">Tiko startet im Feld <strong>A1</strong>. Er soll zum Stern in Feld <strong>D2</strong>. Er kennt nur die Befehle „rechts“, „links“, „hoch“ und „runter“.</p>
+  <div class="robot-map" aria-label="Spielfeld von A1 bis D4">
+    <div class="robot-cell">A4</div><div class="robot-cell">B4</div><div class="robot-cell">C4</div><div class="robot-cell">D4</div>
+    <div class="robot-cell">A3</div><div class="robot-cell">B3</div><div class="robot-cell">C3</div><div class="robot-cell">D3</div>
+    <div class="robot-cell">A2</div><div class="robot-cell">B2</div><div class="robot-cell">C2</div><div class="robot-cell goal">D2<br>★ Stern</div>
+    <div class="robot-cell start">A1<br>Tiko</div><div class="robot-cell">B1</div><div class="robot-cell">C1</div><div class="robot-cell">D1</div>
+  </div>
+  <p class="map-key">Die Pfeile bedeuten: → rechts · ← links · ↑ hoch · ↓ runter</p>
   <div class="question">
-    <h3>Der Schlüsseltester hilft dir</h3>
-    <p class="hint">Drücke auf den Knopf. Du siehst alle fünf Versuche.</p>
-    <div class="field"><label for="bruteCipher">Geheimcode</label><input id="bruteCipher" value="XHMFYE" autocapitalize="characters"></div>
-    <div class="actions"><button class="btn small" type="button" data-brute>Alle 5 Verschiebezahlen zeigen</button></div>
-    <div class="terms" id="bruteRows" aria-live="polite"><div class="term"><strong>Hier</strong><span>erscheinen deine fünf Versuche.</span></div></div>
+    <div class="task-label"><span class="number">2.1</span>Welche Befehlsfolge führt Tiko zum Stern? Verfolge jeden Weg mit dem Finger.</div>
+    <div class="choices" role="radiogroup" aria-label="Aufgabe 2.1">
+      <label class="choice"><input type="radio" name="a21" value="a" data-save><span>→ → ↑ →</span></label>
+      <label class="choice"><input type="radio" name="a21" value="b" data-save><span>↑ → →</span></label>
+      <label class="choice"><input type="radio" name="a21" value="c" data-save><span>→ ↑ → ↓</span></label>
+    </div>
+    <button class="btn small" type="button" data-check-choice="a21" data-answer="a" data-feedback="fa21">Prüfen</button><div class="feedback" id="fa21" role="status"></div>
   </div>
   <div class="question inline-check">
-    <div><label class="task-label" for="q21"><span class="number">2.1</span>Welches deutsche Wort steht in einer Zeile?</label><input id="q21" data-save data-track autocapitalize="characters" placeholder="Das deutsche Wort"></div>
-    <div><button class="btn small" type="button" data-check-target="q21" data-answer="SCHATZ" data-feedback="f21">Prüfen</button><div class="feedback" id="f21" role="status"></div></div>
+    <div><label class="task-label" for="q22"><span class="number">2.2</span>Wie viele Schritte geht Tiko auf der richtigen Strecke insgesamt nach rechts? Schreibe nur die Zahl.</label><input id="q22" data-save data-track inputmode="numeric" placeholder="Die Zahl"></div>
+    <div><button class="btn small" type="button" data-check-target="q22" data-answer="3" data-feedback="f22">Prüfen</button><div class="feedback" id="f22" role="status"></div></div>
   </div>
-  <div class="question inline-check">
-    <div><label class="task-label" for="q22"><span class="number">2.2</span>Welche Verschiebezahl passt? Schreibe nur die Zahl.</label><input id="q22" data-save data-track inputmode="numeric" placeholder="Die Zahl"></div>
-    <div><button class="btn small" type="button" data-check-target="q22" data-answer="5" data-feedback="f22">Prüfen</button><div class="feedback" id="f22" role="status"></div></div>
+  <div class="question">
+    <label class="task-label" for="q23"><span class="number">2.3</span>Schreibe die richtige Strecke als vier kurze Sätze. Beginne jeden Satz mit „Tiko geht …“.</label>
+    <textarea id="q23" data-save data-track placeholder="Beispiel: Tiko geht einen Schritt nach rechts. Danach …"></textarea>
   </div>
 </section>
 
 <section class="mission" id="auftrag3" aria-labelledby="title3">
-  <div class="divider"><span>Auftrag 3 · Wechsel-Code</span><span>3 / 4</span></div>
-  <h2 id="title3">Erst 1 Schritt, dann 2</h2>
-  <p class="intro">Beim Caesar-Code ist jeder Schritt gleich. Jetzt wechseln die Schritte. Das nennen wir hier <strong>Wechsel-Code</strong>.</p>
-  <div class="info"><strong>Unsere Regel:</strong><br>1. Buchstabe: 1 Schritt nach rechts.<br>2. Buchstabe: 2 Schritte nach rechts.<br>3. Buchstabe: wieder 1 Schritt.<br>4. Buchstabe: wieder 2 Schritte.<br><strong>Beispiel:</strong> T → U, I → K, G → H, E → G. Aus <strong>TIGER</strong> wird <strong>UKHGS</strong>.</div>
-  <div class="question inline-check">
-    <div><label class="task-label" for="q31"><span class="number">3.1</span>Schreibe <strong>CODE</strong> mit dem Wechsel-Code. Denk daran: 1 Schritt, 2 Schritte, 1 Schritt, 2 Schritte.</label><input id="q31" data-save data-track autocapitalize="characters" placeholder="Dein Geheimcode"></div>
-    <div><button class="btn small" type="button" data-check-target="q31" data-answer="DQEG" data-feedback="f31">Prüfen</button><div class="feedback" id="f31" role="status"></div></div>
-  </div>
-  <div class="question inline-check">
-    <div><label class="task-label" for="q32"><span class="number">3.2</span>Lies <strong>DQEG</strong>. Jetzt gehst du zurück: erst 1 Schritt nach links, dann 2 Schritte nach links. Was steht da?</label><input id="q32" data-save data-track autocapitalize="characters" placeholder="Entschlüsseltes Wort"></div>
-    <div><button class="btn small" type="button" data-check-target="q32" data-answer="CODE" data-feedback="f32">Prüfen</button><div class="feedback" id="f32" role="status"></div></div>
-  </div>
-  <details class="helper"><summary>Wechsel-Hilfe für Auftrag 4 öffnen</summary><div class="helper-body">
-    <p>Schreibe <strong>ein Wort</strong>. Die Hilfe wechselt für dich zwischen 1 und 2 Schritten.</p>
-    <div class="field"><label for="switchText">Dein Wort</label><textarea id="switchText" placeholder="Schreibe hier ein Wort"></textarea></div>
-    <div class="actions"><button class="btn small" type="button" data-switch="encode">Verschlüsseln</button><button class="btn small secondary" type="button" data-switch="decode">Entschlüsseln</button></div>
-    <div class="output" id="switchOutput" role="status" aria-live="polite">Das Ergebnis erscheint hier.</div>
-  </div></details>
-</section>
-<section class="mission" id="auftrag4" aria-labelledby="title4">
-  <div class="divider"><span>Auftrag 4 · Partner-Code</span><span>4 / 4</span></div>
-  <h2 id="title4">Schick ein geheimes Wort</h2>
-  <p class="intro">Arbeitet zu zweit. Ihr könnt die Wechsel-Hilfe in Auftrag 3 benutzen.</p>
+  <div class="divider"><span>Auftrag 3 · Bedingungen</span><span>3 / 8</span></div>
+  <h2 id="title3">Der Brückensensor</h2>
+  <p class="intro">Eine bewegliche Brücke soll nur öffnen, wenn kein mechanischer Vogel darauf sitzt. Ein Sensor erkennt die Vögel.</p>
+  <div class="rule-box"><strong>WENN</strong> der Sensor einen Vogel meldet,<br><strong>DANN</strong> bleibt die Brücke geschlossen.</div>
   <div class="question">
-    <h3>Dein Wort</h3>
-    <p class="hint">1. Denk dir ein Wort mit 3 bis 6 Buchstaben aus.<br>2. Verschlüssele es mit dem Wechsel-Code.<br>3. Gib deinem Partner nur den Geheimcode.</p>
-    <div class="field"><label for="ownPlain">Dein Wort</label><input id="ownPlain" data-save data-track autocapitalize="characters" placeholder="Dein Wort"></div>
-    <div class="field"><label for="ownCipher">Dein Geheimcode</label><input id="ownCipher" data-save data-track autocapitalize="characters" placeholder="Dein Geheimcode"></div>
-  </div>
-  <div class="question">
-    <h3>Das Wort von deinem Partner</h3>
-    <p class="hint">1. Schreibe den Geheimcode von deinem Partner auf.<br>2. Entschlüssele ihn.<br>3. Vergleicht eure Wörter.</p>
-    <div class="field"><label for="partnerCipher">Geheimcode von deinem Partner</label><input id="partnerCipher" data-save data-track autocapitalize="characters" placeholder="Sein oder ihr Geheimcode"></div>
-    <div class="field"><label for="partnerPlain">Das Wort deines Partners</label><input id="partnerPlain" data-save data-track autocapitalize="characters" placeholder="Das normale Wort"></div>
-  </div>
-  <div class="question">
-    <div class="task-label"><span class="number">4.1</span>Was stimmt? Wähle einen Satz.</div>
-    <div class="choices" role="radiogroup" aria-label="Vergleich von Caesar und Wechsel-Code">
-      <label class="choice"><input type="radio" name="compare" value="a" data-save><span>Beim Wechsel-Code sind die Schritte nicht immer gleich.</span></label>
-      <label class="choice"><input type="radio" name="compare" value="b" data-save><span>Beim Wechsel-Code braucht man keine Buchstaben.</span></label>
-      <label class="choice"><input type="radio" name="compare" value="c" data-save><span>Beim Caesar-Code wechseln die Schritte immer zwischen 1 und 2.</span></label>
+    <div class="task-label"><span class="number">3.1</span>Der Sensor meldet einen Vogel. Was muss geschehen?</div>
+    <div class="choices" role="radiogroup" aria-label="Aufgabe 3.1">
+      <label class="choice"><input type="radio" name="a31" value="a" data-save><span>Die Brücke bleibt geschlossen.</span></label>
+      <label class="choice"><input type="radio" name="a31" value="b" data-save><span>Die Brücke öffnet sich sofort.</span></label>
+      <label class="choice"><input type="radio" name="a31" value="c" data-save><span>Die Brücke fliegt von der Insel.</span></label>
     </div>
-    <button class="btn small" type="button" data-check-choice="compare" data-answer="a" data-feedback="compareFeedback">Prüfen</button><div class="feedback" id="compareFeedback" role="status"></div>
+    <button class="btn small" type="button" data-check-choice="a31" data-answer="a" data-feedback="fa31">Prüfen</button><div class="feedback" id="fa31" role="status"></div>
+  </div>
+  <div class="question inline-check">
+    <div><label class="task-label" for="q32"><span class="number">3.2</span>Ergänze die zweite Regel: „Wenn kein Vogel auf der Brücke sitzt, dann kann die Brücke <input id="q32" data-save data-track autocomplete="off" placeholder="Lösungswort" style="max-width:220px;display:inline-block;min-height:44px;padding:6px 10px">.“</label></div>
+    <div><button class="btn small" type="button" data-check-target="q32" data-answer="öffnen" data-feedback="f32">Prüfen</button><div class="feedback" id="f32" role="status"></div></div>
   </div>
   <div class="question">
-    <label class="task-label" for="q42"><span class="number">4.2</span>Beende den Satz: „Ohne Schlüssel probiere ich die Zahlen …“</label>
-    <textarea id="q42" data-save data-track placeholder="Ohne Schlüssel probiere ich die Zahlen der Reihe nach."></textarea>
+    <label class="task-label" for="q33"><span class="number">3.3</span>Schreibe eine Wenn-dann-Regel für Tikos fast leeren Akku.</label>
+    <p class="hint">Beispielanfang: „Wenn der Akku fast leer ist, dann …“</p>
+    <textarea id="q33" data-save data-track placeholder="Wenn der Akku fast leer ist, dann …"></textarea>
+  </div>
+</section>
+
+<section class="mission" id="auftrag4" aria-labelledby="title4">
+  <div class="divider"><span>Auftrag 4 · Wiederholungen</span><span>4 / 8</span></div>
+  <h2 id="title4">Die Sortiermaschine</h2>
+  <p class="intro">Eine Sortiermaschine führt viele gleiche Handlungen aus. Wiederholungen machen ihren Algorithmus kürzer und übersichtlicher.</p>
+  <div class="rule-box"><strong>WIEDERHOLE 6-MAL:</strong><br>Lege ein rundes Zahnrad in die linke Kiste.</div>
+  <div class="question">
+    <div class="task-label"><span class="number">4.1</span>Welche Anweisung passt zur Sortiermaschine?</div>
+    <div class="choices" role="radiogroup" aria-label="Aufgabe 4.1">
+      <label class="choice"><input type="radio" name="a41" value="a" data-save><span>Wiederhole 6-mal: Lege ein rundes Zahnrad in die linke Kiste.</span></label>
+      <label class="choice"><input type="radio" name="a41" value="b" data-save><span>Wiederhole 1-mal: Lege sechs Kisten auf das Zahnrad.</span></label>
+      <label class="choice"><input type="radio" name="a41" value="c" data-save><span>Wenn ein Vogel kommt, dann sortiere kein Zahnrad.</span></label>
+    </div>
+    <button class="btn small" type="button" data-check-choice="a41" data-answer="a" data-feedback="fa41">Prüfen</button><div class="feedback" id="fa41" role="status"></div>
+  </div>
+  <div class="question inline-check">
+    <div><label class="task-label" for="q42"><span class="number">4.2</span>Die Maschine füllt dreimal vier Zahnräder in eine Kiste. Wie viele Zahnräder sind das insgesamt? Schreibe nur die Zahl.</label><input id="q42" data-save data-track inputmode="numeric" placeholder="Die Zahl"></div>
+    <div><button class="btn small" type="button" data-check-target="q42" data-answer="12" data-feedback="f42">Prüfen</button><div class="feedback" id="f42" role="status"></div></div>
+  </div>
+  <div class="question">
+    <label class="task-label" for="q43"><span class="number">4.3</span>Ein Sortierarm soll sieben Pakete auf ein Band stellen. Schreibe dafür eine kurze Wiederholungsanweisung.</label>
+    <textarea id="q43" data-save data-track placeholder="Wiederhole …"></textarea>
+  </div>
+</section>
+
+<section class="mission" id="auftrag5" aria-labelledby="title5">
+  <div class="divider"><span>Auftrag 5 · Fehlersuche</span><span>5 / 8</span></div>
+  <h2 id="title5">Finde den Fehler</h2>
+  <p class="intro">Auch ein Algorithmus kann Fehler enthalten. Deshalb testet man ihn Schritt für Schritt und verbessert ihn.</p>
+  <div class="info"><strong>Tikos Zahnpasta-Algorithmus:</strong><br>1. Lege Zahnpasta auf die Zahnbürste.<br>2. Stelle die Zahnbürste zurück ins Regal.<br>3. Putze die Zähne.<br>4. Spüle deinen Mund aus.</div>
+  <div class="question">
+    <div class="task-label"><span class="number">5.1</span>Wie kann der Fehler repariert werden?</div>
+    <div class="choices" role="radiogroup" aria-label="Aufgabe 5.1">
+      <label class="choice"><input type="radio" name="a51" value="a" data-save><span>Schritt 2 und Schritt 3 tauschen ihre Plätze.</span></label>
+      <label class="choice"><input type="radio" name="a51" value="b" data-save><span>Schritt 1 wird einfach gelöscht.</span></label>
+      <label class="choice"><input type="radio" name="a51" value="c" data-save><span>Die Schritte bleiben so, denn die Reihenfolge ist egal.</span></label>
+    </div>
+    <button class="btn small" type="button" data-check-choice="a51" data-answer="a" data-feedback="fa51">Prüfen</button><div class="feedback" id="fa51" role="status"></div>
+  </div>
+  <div class="question">
+    <label class="task-label" for="q52"><span class="number">5.2</span>Schreibe den reparierten Algorithmus mit vier Schritten in der richtigen Reihenfolge auf.</label>
+    <textarea id="q52" data-save data-track placeholder="1. …&#10;2. …&#10;3. …&#10;4. …"></textarea>
+  </div>
+</section>
+
+<section class="mission" id="auftrag6" aria-labelledby="title6">
+  <div class="divider"><span>Auftrag 6 · Teilprobleme</span><span>6 / 8</span></div>
+  <h2 id="title6">Große Aufgaben werden kleiner</h2>
+  <p class="intro">Eine große Aufgabe wirkt oft schwer. Man kann sie in kleinere Teilprobleme zerlegen. Danach löst man ein Teilproblem nach dem anderen.</p>
+  <div class="info"><strong>Beispiel: Picknick vorbereiten</strong><br>Teilproblem 1: Getränke einpacken.<br>Teilproblem 2: Brote vorbereiten.<br>Teilproblem 3: Decke und Becher einpacken.</div>
+  <div class="question">
+    <div class="task-label"><span class="number">6.1</span>Welche Zerlegung ist sinnvoll?</div>
+    <div class="choices" role="radiogroup" aria-label="Aufgabe 6.1">
+      <label class="choice"><input type="radio" name="a61" value="a" data-save><span>Getränke einpacken · Brote vorbereiten · Decke einpacken</span></label>
+      <label class="choice"><input type="radio" name="a61" value="b" data-save><span>Einmal atmen · An die Insel denken · Mit Tiko sprechen</span></label>
+      <label class="choice"><input type="radio" name="a61" value="c" data-save><span>Alles gleichzeitig machen · Nichts sortieren · Sofort losfliegen</span></label>
+    </div>
+    <button class="btn small" type="button" data-check-choice="a61" data-answer="a" data-feedback="fa61">Prüfen</button><div class="feedback" id="fa61" role="status"></div>
+  </div>
+  <div class="question inline-check">
+    <div><label class="task-label" for="q62"><span class="number">6.2</span>Ergänze: „Ein großes Problem kann man in kleinere <input id="q62" data-save data-track autocomplete="off" placeholder="Lösungswort" style="max-width:240px;display:inline-block;min-height:44px;padding:6px 10px"> zerlegen.“</label></div>
+    <div><button class="btn small" type="button" data-check-target="q62" data-answer="Teilprobleme" data-feedback="f62">Prüfen</button><div class="feedback" id="f62" role="status"></div></div>
+  </div>
+  <div class="question">
+    <label class="task-label" for="q63"><span class="number">6.3</span>Zerlege die Aufgabe „Tiko organisiert eine kleine Ausstellung“ in drei sinnvolle Teilprobleme.</label>
+    <textarea id="q63" data-save data-track placeholder="1. …&#10;2. …&#10;3. …"></textarea>
+  </div>
+</section>
+
+<section class="mission" id="auftrag7" aria-labelledby="title7">
+  <div class="divider"><span>Auftrag 7 · Vergleichen und optimieren</span><span>7 / 8</span></div>
+  <h2 id="title7">Dasselbe Ziel, weniger Schritte</h2>
+  <p class="intro">Zwei Algorithmen können dasselbe Ziel erreichen. Ein guter Vergleich zeigt, welcher Weg kürzer oder verständlicher ist.</p>
+  <div class="info"><strong>Algorithmus A:</strong> Gehe nach rechts. Gehe nach links. Gehe nach rechts. Gehe nach rechts.<br><strong>Algorithmus B:</strong> Gehe nach rechts. Gehe nach rechts.</div>
+  <div class="question">
+    <div class="task-label"><span class="number">7.1</span>Was stimmt?</div>
+    <div class="choices" role="radiogroup" aria-label="Aufgabe 7.1">
+      <label class="choice"><input type="radio" name="a71" value="a" data-save><span>Beide erreichen denselben Punkt, aber B ist kürzer.</span></label>
+      <label class="choice"><input type="radio" name="a71" value="b" data-save><span>Nur A erreicht den Punkt, weil mehr Schritte immer besser sind.</span></label>
+      <label class="choice"><input type="radio" name="a71" value="c" data-save><span>Beide bleiben am Startpunkt stehen.</span></label>
+    </div>
+    <button class="btn small" type="button" data-check-choice="a71" data-answer="a" data-feedback="fa71">Prüfen</button><div class="feedback" id="fa71" role="status"></div>
+  </div>
+  <div class="question inline-check">
+    <div><label class="task-label" for="q72"><span class="number">7.2</span>Wie viele Schritte spart Algorithmus B im Vergleich zu A? Schreibe nur die Zahl.</label><input id="q72" data-save data-track inputmode="numeric" placeholder="Die Zahl"></div>
+    <div><button class="btn small" type="button" data-check-target="q72" data-answer="2" data-feedback="f72">Prüfen</button><div class="feedback" id="f72" role="status"></div></div>
+  </div>
+  <div class="question">
+    <label class="task-label" for="q73"><span class="number">7.3</span>Erkläre in zwei Sätzen: Warum muss ein kurzer Algorithmus trotzdem genau und verständlich sein?</label>
+    <textarea id="q73" data-save data-track placeholder="Ein kurzer Algorithmus …"></textarea>
+  </div>
+</section>
+
+<section class="mission" id="auftrag8" aria-labelledby="title8">
+  <div class="divider"><span>Auftrag 8 · Partner-Projekt</span><span>8 / 8</span></div>
+  <h2 id="title8">Erfindet, testet und verbessert</h2>
+  <p class="intro">Jetzt seid ihr selbst die Algorithmus-Experten. Arbeitet zu zweit und testet eure Anweisungen genau.</p>
+  <div class="question">
+    <h3>8.1 Partner-Auftrag: Die Windmühle</h3>
+    <p class="hint" style="margin-left:0">Schreibe einen Algorithmus mit 5 bis 7 Schritten: „Tiko repariert eine kleine Windmühle.“ Dein Partner führt die Schritte gedanklich genau aus. Er markiert jede Stelle, an der etwas fehlt oder unklar ist.</p>
+    <div class="field"><label for="ownAlgorithm">Dein erster Algorithmus</label><textarea id="ownAlgorithm" data-save data-track placeholder="1. Zuerst …&#10;2. Danach …"></textarea></div>
+    <div class="field"><label for="foundProblem">Was hat der Test gezeigt?</label><textarea id="foundProblem" data-save data-track placeholder="Der Schritt … war ungenau, weil …"></textarea></div>
+    <div class="field"><label for="improvedAlgorithm">Verbesserte Fassung</label><textarea id="improvedAlgorithm" data-save data-track placeholder="Schreibe deinen verbesserten Algorithmus hier auf."></textarea></div>
+  </div>
+  <div class="question">
+    <div class="task-label"><span class="number">8.2</span>Was zeigt ein erfolgreicher Partner-Test?</div>
+    <div class="choices" role="radiogroup" aria-label="Aufgabe 8.2">
+      <label class="choice"><input type="radio" name="a82" value="a" data-save><span>Mein Partner muss viele fehlende Schritte selbst erfinden.</span></label>
+      <label class="choice"><input type="radio" name="a82" value="b" data-save><span>Mein Partner kann die Aufgabe mit meinen Schritten lösen.</span></label>
+      <label class="choice"><input type="radio" name="a82" value="c" data-save><span>Die Reihenfolge darf beliebig verändert werden.</span></label>
+    </div>
+    <button class="btn small" type="button" data-check-choice="a82" data-answer="b" data-feedback="fa82">Prüfen</button><div class="feedback" id="fa82" role="status"></div>
   </div>
 </section>
 
 <section class="finished" aria-labelledby="finishedTitle">
-  <h2 id="finishedTitle">Geschafft, Code-Knacker?</h2>
-  <p>Schau dir deine Antworten an. Dann drucke deine Arbeit oder speichere sie als PDF. Auf dem iPad kannst du das PDF auch teilen.</p>
+  <h2 id="finishedTitle">Algorithmus-Experte der Uhrwerk-Insel</h2>
+  <p>Schau dir deine Antworten an. Drucke deine Arbeit oder speichere sie als PDF. Auf dem iPad kannst du das PDF auch teilen.</p>
   <div class="actions" style="justify-content:center"><button class="btn" type="button" data-print>Drucken / PDF</button><a class="btn secondary" href="#top">Zum Anfang</a></div>
 </section>
 <footer>HARBI · Informatik · Klasse 6C<br>Deine Antworten bleiben nur auf diesem iPad in diesem Browser. Es werden keine Daten verschickt.</footer>
@@ -347,15 +485,9 @@ footer{padding:22px 0 0;border-top:1px solid var(--line);font-size:.82rem;color:
 <script>
 (() => {
   "use strict";
-  const STORAGE_KEY = "codes-6-einheit2-v1";
-  const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+  const STORAGE_KEY = "algorithmen-6c-210min-v2";
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
-
-  $("#alphabetKey2").innerHTML = [...alphabet].map((letter, index) => {
-    const cipher = alphabet[(index + 2) % 26];
-    return `<div class="pair" aria-label="${letter} wird ${cipher}"><span>${letter}</span><span>${cipher}</span></div>`;
-  }).join("");
 
   $$('input[type="radio"][data-save]').forEach(radio => { radio.id = `${radio.name}-${radio.value}`; });
   const savedFields = $$('[data-save]');
@@ -364,7 +496,7 @@ footer{padding:22px 0 0;border-top:1px solid var(--line);font-size:.82rem;color:
   let saveTimer;
 
   function setStatus(text) { statusNodes.forEach(node => { node.textContent = text; }); }
-  try { localStorage.setItem("codes-storage-test", "1");localStorage.removeItem("codes-storage-test"); }
+  try { localStorage.setItem("algorithmen-storage-test", "1");localStorage.removeItem("algorithmen-storage-test"); }
   catch (error) { storageWorks = false;setStatus("Speichern geht hier nicht. Bitte sichere deine Arbeit als PDF."); }
 
   function resizeArea(area) { area.style.height = "auto";area.style.height = `${Math.max(112, area.scrollHeight)}px`; }
@@ -379,8 +511,16 @@ footer{padding:22px 0 0;border-top:1px solid var(--line);font-size:.82rem;color:
       node.setAttribute("aria-valuemin", "0");node.setAttribute("aria-valuemax", String(fields.length));node.setAttribute("aria-valuenow", String(done));
     });
   }
+  function updateNameState() {
+    const nameField = $("#studentName");
+    const filled = nameField.value.trim().length > 0;
+    nameField.classList.toggle("is-filled", filled);
+    nameField.classList.toggle("is-empty", !filled);
+  }
   function collectData() {
-    const data = {};savedFields.forEach(field => { data[field.id] = field.type === "radio" ? field.checked : field.value; });return data;
+    const data = {};
+    savedFields.forEach(field => { data[field.id] = field.type === "radio" ? field.checked : field.value; });
+    return data;
   }
   function saveNow() {
     clearTimeout(saveTimer);if (!storageWorks) return;
@@ -399,13 +539,6 @@ footer{padding:22px 0 0;border-top:1px solid var(--line);font-size:.82rem;color:
       if (Object.keys(data).length) setStatus("Deine gespeicherten Antworten sind da.");
     } catch (error) { localStorage.removeItem(STORAGE_KEY);setStatus("Du kannst jetzt neu anfangen."); }
   }
-  function updateNameState() {
-    const nameField = $("#studentName");
-    const filled = nameField.value.trim().length > 0;
-    nameField.classList.toggle("is-filled", filled);
-    nameField.classList.toggle("is-empty", !filled);
-  }
-
   $$('textarea').forEach(resizeArea);updateProgress();updateNameState();
   document.addEventListener("input", event => {
     if (event.target.id === "studentName") updateNameState();
@@ -415,42 +548,23 @@ footer{padding:22px 0 0;border-top:1px solid var(--line);font-size:.82rem;color:
   });
   document.addEventListener("change", event => { if (event.target.matches('[data-save]')) scheduleSave();updateProgress(); });
 
-  function prepareGerman(value) { return String(value).toUpperCase().replaceAll("Ä", "AE").replaceAll("Ö", "OE").replaceAll("Ü", "UE").replaceAll("ß", "SS"); }
-  function normalized(value) { return prepareGerman(value).trim().replace(/\s+/g, " "); }
-  function shiftLetter(letter, amount) { return alphabet[(alphabet.indexOf(letter) + amount + 260) % 26]; }
-  function caesar(value, key) { return prepareGerman(value).replace(/[A-Z]/g, letter => shiftLetter(letter, key)); }
-  function switchCode(value, decode) {
-    let letterIndex = 0;const direction = decode ? -1 : 1;
-    return prepareGerman(value).replace(/[A-Z]/g, letter => {
-      const key = letterIndex % 2 === 0 ? 1 : 2;letterIndex += 1;return shiftLetter(letter, direction * key);
-    });
+  function normalized(value) {
+    return String(value).trim().toUpperCase().replaceAll("Ä", "AE").replaceAll("Ö", "OE").replaceAll("Ü", "UE").replaceAll("ß", "SS").replace(/\s+/g, " ");
   }
   function showFeedback(id, message, success = false) {
     const box = document.getElementById(id);box.textContent = message;box.className = `feedback show ${success ? "success" : "retry"}`;
   }
-
   $$('[data-check-target]').forEach(button => button.addEventListener("click", () => {
     const input = document.getElementById(button.dataset.checkTarget);
     if (!input.value.trim()) { showFeedback(button.dataset.feedback, "Schreibe zuerst deine Antwort.");input.focus();return; }
     const correct = normalized(input.value) === normalized(button.dataset.answer);
-    showFeedback(button.dataset.feedback, correct ? "Richtig! Gut gemacht." : "Das stimmt noch nicht. Lies die Schritte und versuche es noch einmal.", correct);
+    showFeedback(button.dataset.feedback, correct ? "Richtig! Gut gemacht." : "Das stimmt noch nicht. Lies die Aufgabe und versuche es noch einmal.", correct);
   }));
   $$('[data-check-choice]').forEach(button => button.addEventListener("click", () => {
     const selected = $(`input[name="${button.dataset.checkChoice}"]:checked`);
-    if (!selected) { showFeedback(button.dataset.feedback, "Wähle zuerst einen Satz aus.");return; }
+    if (!selected) { showFeedback(button.dataset.feedback, "Wähle zuerst eine Antwort aus.");return; }
     const correct = selected.value === button.dataset.answer;
-    showFeedback(button.dataset.feedback, correct ? "Richtig! Gut gemacht." : "Das stimmt noch nicht. Lies die Sätze noch einmal.", correct);
-  }));
-
-  $('[data-brute]').addEventListener("click", () => {
-    const cipher = normalized($("#bruteCipher").value).replace(/[^A-Z]/g, "");
-    if (!cipher) { $("#bruteRows").innerHTML = '<div class="term"><strong>Stop</strong><span>Schreibe zuerst einen Geheimcode mit Buchstaben.</span></div>';$("#bruteCipher").focus();return; }
-    $("#bruteRows").innerHTML = [1,2,3,4,5].map(key => `<div class="term"><strong>Verschiebezahl ${key}</strong><span>${caesar(cipher, -key)}</span></div>`).join("");
-  });
-  $$('[data-switch]').forEach(button => button.addEventListener("click", () => {
-    const text = $("#switchText").value;
-    if (!text.trim()) { $("#switchOutput").textContent = "Schreibe zuerst ein Wort.";$("#switchText").focus();return; }
-    $("#switchOutput").textContent = switchCode(text, button.dataset.switch === "decode");
+    showFeedback(button.dataset.feedback, correct ? "Richtig! Gut gemacht." : "Das stimmt noch nicht. Lies die Frage noch einmal.", correct);
   }));
 
   $$('[data-print]').forEach(button => button.addEventListener("click", () => { saveNow();window.print(); }));
@@ -458,99 +572,10 @@ footer{padding:22px 0 0;border-top:1px solid var(--line);font-size:.82rem;color:
     if (!window.confirm("Willst du wirklich alle Antworten löschen?")) return;
     if (storageWorks) localStorage.removeItem(STORAGE_KEY);
     $$('input:not([readonly]), textarea').forEach(field => { if (field.type === "radio" || field.type === "checkbox") field.checked = false;else field.value = ""; });
-    $("#bruteCipher").value = "XHMFYE";
-    $("#bruteRows").innerHTML = '<div class="term"><strong>Hier</strong><span>erscheinen deine fünf Versuche.</span></div>';
-    $("#switchOutput").textContent = "Das Ergebnis erscheint hier.";
     $$('.feedback').forEach(box => { box.className = "feedback";box.textContent = ""; });
     $$('textarea').forEach(resizeArea);updateProgress();updateNameState();setStatus("Alle Antworten sind gelöscht.");
     window.scrollTo({ top: 0, behavior: "smooth" });
   }));
-
-  const codeGame = $('[data-code-game]');
-  if (codeGame) {
-    const solution = "BAUM";
-    const slots = $$('[data-solution-slot]', codeGame);
-    const stopwatch = $('[data-stopwatch]', codeGame);
-    const timeDisplay = $('[data-stopwatch-time]', codeGame);
-    const timeAction = $('[data-stopwatch-action]', codeGame);
-    let gamePosition = 0;
-    let elapsed = 0;
-    let startedAt = 0;
-    let timerId;
-
-    function formatTime(milliseconds) {
-      const seconds = Math.floor(milliseconds / 1000);
-      const minutes = Math.floor(seconds / 60);
-      return `${String(minutes).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}`;
-    }
-    function updateTime() {
-      const current = timerId === undefined ? elapsed : Date.now() - startedAt;
-      timeDisplay.textContent = formatTime(current);
-    }
-    function startTimer() {
-      if (timerId !== undefined) return;
-      startedAt = Date.now() - elapsed;
-      timerId = setInterval(updateTime, 200);
-      stopwatch.setAttribute("aria-pressed", "true");
-      stopwatch.setAttribute("aria-label", "Stoppuhr stoppen");
-      timeAction.textContent = "Stopp · klicken";
-    }
-    function stopTimer() {
-      if (timerId === undefined) return;
-      elapsed = Date.now() - startedAt;
-      clearInterval(timerId);
-      timerId = undefined;
-      updateTime();
-      stopwatch.setAttribute("aria-pressed", "false");
-      stopwatch.setAttribute("aria-label", "Stoppuhr erneut starten");
-      timeAction.textContent = "Start · klicken";
-    }
-    function resetGame() {
-      gamePosition = 0;
-      if (timerId !== undefined) clearInterval(timerId);
-      timerId = undefined;
-      elapsed = 0;
-      updateTime();
-      stopwatch.setAttribute("aria-pressed", "false");
-      stopwatch.setAttribute("aria-label", "Stoppuhr starten");
-      timeAction.textContent = "Start · klicken";
-      $$('.alphabet-letter', codeGame).forEach(button => {
-        button.classList.remove("is-correct", "is-wrong");
-        button.disabled = false;
-        button.setAttribute("aria-label", `Buchstabe ${button.dataset.letter}`);
-      });
-      slots.forEach(slot => { slot.textContent = "_";slot.classList.remove("filled"); });
-    }
-    function checkGameLetter(button) {
-      if (gamePosition === solution.length || button.classList.contains("is-correct")) return;
-      const letter = button.dataset.letter;
-      if (letter === solution[gamePosition]) {
-        button.classList.remove("is-wrong");
-        button.classList.add("is-correct");
-        button.disabled = true;
-        button.setAttribute("aria-label", `${letter}, richtig`);
-        slots[gamePosition].textContent = letter;
-        slots[gamePosition].classList.add("filled");
-        gamePosition += 1;
-      } else {
-        button.classList.add("is-wrong");
-        button.setAttribute("aria-label", `${letter}, falsch`);
-      }
-    }
-
-    [...alphabet].forEach(letter => {
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = "alphabet-letter";
-      button.textContent = letter;
-      button.dataset.letter = letter;
-      button.setAttribute("aria-label", `Buchstabe ${letter}`);
-      button.addEventListener("click", () => checkGameLetter(button));
-      $('[data-game-alphabet]', codeGame).append(button);
-    });
-    stopwatch.addEventListener("click", () => { if (timerId === undefined) startTimer();else stopTimer(); });
-    $('[data-game-reset]', codeGame).addEventListener("click", resetGame);
-  }
 
   const sections = $$('.story, .mission');const sideLinks = $$('.side-nav a');
   if ("IntersectionObserver" in window) {
